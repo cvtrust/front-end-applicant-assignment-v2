@@ -89,14 +89,17 @@ Feel free to use this project as a template for your assigment (DO NOT FORK this
 
 #### Install Project Dependencies 
 
-1. Install composer dependencies <br> `docker compose run --rm dev composer install`
-1. Install npm dependencies <br> `docker compose run --rm dev npm install  --legacy-peer-deps && npm build`
-1. Create your environment file <br> `cp .env.example .env`
-1. Generate the application key <br> `docker compose run --rm dev php artisan key:generate`
+1. Create your environment file (Docker Compose reads `WWWUSER`/`WWWGROUP` from it, so do this first) <br> `cp .env.example .env`
+1. Build the container <br> `docker compose build web-server`
+1. Install composer dependencies <br> `docker compose run --rm web-server composer install`
+1. Install npm dependencies <br> `docker compose run --rm web-server npm install --legacy-peer-deps`
+1. Generate the application key <br> `docker compose run --rm web-server php artisan key:generate`
 
 #### Run the App
 
-1. Create the database and run migrations <br> `docker compose run --rm dev sh -c "touch database/database.sqlite && php artisan migrate"`
-1. Build the frontend <br> `docker compose run --rm dev npm run build`
-1. Start the server <br> `docker compose run --rm -p 8000:8000 dev php artisan serve --host=0.0.0.0 --port=8000`
-1. Open the search page at <http://localhost:8000/books>
+1. Create the database and run migrations <br> `docker compose run --rm web-server sh -c "touch database/database.sqlite && php artisan migrate"`
+1. Build the frontend <br> `docker compose run --rm web-server npm run build`
+1. Start the server <br> `docker compose up -d web-server`
+1. Open the search page at <http://localhost/books>
+
+The app is served on port 80 by default. If that port is already in use, set `APP_PORT` in `.env` (for example `APP_PORT=8000`) and open <http://localhost:8000/books> instead.
